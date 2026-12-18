@@ -26,8 +26,8 @@ Aprendimos a diseñar pruebas con criterios técnicos, identificar defectos, ana
 ## Evidencia técnica
 
 - **Pipeline:** [GitHub Actions](https://github.com/Auc4/taller_caja_negra/actions) · [ejecución exitosa del 24 de noviembre de 2026](https://github.com/Auc4/taller_caja_negra/actions/runs/45332737331). El workflow ejecuta Pytest en `taller-practico-4/`.
-- **Reporte de cobertura:** [documentación técnica de McCabe y cobertura](https://github.com/Auc4/taller_caja_negra/blob/main/app/README.md) (el README documenta cobertura de ramas del 100 % y configuración de Jest; no se recuperó la captura ni el archivo del reporte original. Esta cifra documentada no sustituye una medición verificada). [Informe de auditoría individual](trabajos/evidencias/Trabajo_Auditoria_McCabe_Bryan.pdf).
-- **Cómo consultar la cobertura existente:** en la carpeta `app/`, ejecutar `npm ci` y luego `npm test` con las dependencias disponibles. Guardar la salida real como evidencia, sin alterar las pruebas. El pipeline de Python no mide la cobertura del proyecto JavaScript.
+- **Reporte de cobertura:** [reporte verificado de Jest](trabajos/evidencias/reporte_cobertura_jest.md) · [reporte HTML y evidencia descargable](trabajos/evidencias/cobertura_jest.zip). Reejecución del 18 de diciembre de 2026: 14/14 pruebas aprobadas y 100 % de sentencias, ramas, funciones y líneas en `citasLogic.js`, sin cambiar el código ni las pruebas originales. Es evidencia actual de la suite existente, no una captura histórica. [Documentación técnica del proyecto](https://github.com/Auc4/taller_caja_negra/blob/main/app/README.md) · [Informe de auditoría individual](trabajos/evidencias/Trabajo_Auditoria_McCabe_Bryan.pdf).
+- **Reproducibilidad:** en la carpeta `app/`, ejecutar `npm ci` y luego `npm test`. El pipeline de Python no mide la cobertura del proyecto JavaScript.
 
 ## Lecciones aprendidas
 
