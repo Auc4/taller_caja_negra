@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa mental interactivo | Mutation Testing</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}
+body{margin:0;color:#233247;background:#f6f7f9}header{background:#fff;border-bottom:1px solid #e3e8ee;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hgroup h1{font-size:23px;margin:0 0 4px;font-weight:760;letter-spacing:-.5px}.hgroup p{font-size:13px;color:#64748b;margin:0}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}button,a.pill{appearance:none;border:1px solid #dbe2ed;background:#fff;color:#1e3453;padding:10px 13px;border-radius:11px;cursor:pointer;font:600 13px system-ui,sans-serif;text-decoration:none;transition:.16s}button:hover,a.pill:hover{background:#eef3fb;border-color:#9db9dc}button:focus-visible,.parent:focus-visible,.leaf:focus-visible{outline:3px solid #e1a943;outline-offset:3px}
+#search{min-width:185px;width:225px;max-width:100%;border:1px solid #dbe2ed;padding:10px 12px;border-radius:11px;font-size:13px;outline:none}
+#search:focus{border-color:#3A70BD;box-shadow:0 0 0 3px #dbeafe}
+main{padding:14px 20px 20px;max-width:1800px;margin:0 auto}
+.info-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#607086;font-size:13px}
+.frame{border:1px solid #e2e7ef;box-shadow:0 10px 30px #192e4b12;border-radius:16px;background:#fbfaf7;overflow:hidden;position:relative;min-height:430px}
+.frame svg{width:100%;height:auto;max-height:calc(100vh - 215px);min-height:430px;display:block;user-select:none;touch-action:none;cursor:grab}.frame svg.dragging{cursor:grabbing}
+.leaf,.parent{cursor:pointer;transition:opacity .22s}.parent:hover rect{filter:brightness(1.07)}.leaf:hover rect{stroke-width:4}
+.branch.collapsed .leaf-group{opacity:0;pointer-events:none;visibility:hidden}.branch.collapsed .collapse-dot{opacity:.75}.branch.dimmed{opacity:.14}.branch .leaf.match rect{stroke-width:5;filter:drop-shadow(0 1px 6px #8cb7ed)}
+#detail{margin:12px 0 0;padding:14px 18px;background:#fff;border:1px solid #e2e7ef;border-radius:12px;display:flex;gap:12px;align-items:flex-start}
+#detail strong{display:block;margin-bottom:4px;color:#243b59}#detail p{margin:0;color:#52647b;font-size:14px;line-height:1.5}
+.small{font-size:12px;color:#6b7b8d;line-height:1.45;margin-top:10px}footer{font-size:12px;color:#768497;text-align:center;padding:12px 15px 28px}
+@media(max-width:780px){header{padding:14px}.hgroup h1{font-size:20px}.toolbar{width:100%}#search{width:100%;order:-1}main{padding:10px}.frame svg{height:65vh;min-height:410px;max-height:none;width:100%}button,a.pill{flex:1;text-align:center;padding:10px}}
+@media print{header,.info-bar,#detail,footer,.small,.sources{display:none!important}main{padding:0!important;max-width:none!important}.frame{border:0!important;box-shadow:none!important}.frame svg{max-height:none!important;min-height:0!important;height:auto!important;width:100%!important}body{background:#fff}}
+</style></head><body>
+<header><div class="hgroup"><h1>Mapa mental · Mutation Testing</h1><p>8 ramas · Conferencia de Paradigma Digital · Toca una rama para explorarla</p></div>
+<div class="toolbar"><input aria-label="Buscar conceptos" id="search" type="search" placeholder="Buscar un concepto…"><button id="expand">Expandir todo</button><button id="collapse">Contraer todo</button><button id="zoomout" title="Alejar">−</button><button id="zoomin" title="Acercar">+</button><button id="reset">Centrar</button><a class="pill" href="Mapa_Mental_Mutation_Testing_Conferencia_2023.pdf" download>PDF</a></div></header>
+<main><div class="info-bar"><span>Puntos verificados en la descripción oficial y explicaciones del ponente. Las conclusiones son personales.</span><span id="status" aria-live="polite">Todas las ramas abiertas</span></div>
+<div class="frame"><svg xmlns="http://www.w3.org/2000/svg" id="mindmap" role="img" aria-label="Mapa mental interactivo de mutation testing, con ocho ramas y conclusiones" viewBox="0 0 2600 1700">
+<defs><filter id="softShadow" x="-30%" y="-35%" width="170%" height="180%"><feDropShadow dx="0" dy="9" stdDeviation="12" flood-color="#1c2d48" flood-opacity="0.10"/></filter><filter id="centerShadow" x="-40%" y="-50%" width="180%" height="200%"><feDropShadow dx="0" dy="17" stdDeviation="19" flood-color="#142033" flood-opacity="0.20"/></filter></defs>
+<rect width="2600" height="1700" fill="#FBFAF7"/>
+<circle cx="1300" cy="860" r="465" fill="#EEF3F6" opacity="0.42"/>
+<circle cx="1300" cy="860" r="315" fill="#F2F5F8" opacity="0.80"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="50" font-weight="700" text-anchor="middle" fill="#26364E"><tspan x="1300" y="79.0">MUTATION TESTING</tspan></text>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#64748B"><tspan x="1300" y="124.0">Conferencia de Ismail Ahmedov · Paradigma Digital · 16 de febrero de 2023</tspan></text>
+<line x1="1030" x2="1570" y1="156" y2="156" stroke="#D9E2EA" stroke-width="2"/>
+<g id="viewport">
+<path class="main-edge branch-cobertura" d="M 1074 866 C 961 866, 961 320, 848 320" fill="none" stroke="#3A70BD" stroke-width="7" stroke-opacity=".70" stroke-linecap="round"/>
+<path class="main-edge branch-definicion" d="M 1074 866 C 961 866, 961 682, 848 682" fill="none" stroke="#1F9587" stroke-width="7" stroke-opacity=".70" stroke-linecap="round"/>
+<path class="main-edge branch-proceso" d="M 1074 866 C 961 866, 961 1070, 848 1070" fill="none" stroke="#B17824" stroke-width="7" stroke-opacity=".70" stroke-linecap="round"/>
+<path class="main-edge branch-resultados" d="M 1074 866 C 961 866, 961 1430, 848 1430" fill="none" stroke="#A461A8" stroke-width="7" stroke-opacity=".70" stroke-linecap="round"/>
+<path class="main-edge branch-pitest" d="M 1526 866 C 1639 866, 1639 320, 1752 320" fill="none" stroke="#E07D52" stroke-width="7" stroke-opacity=".70" stroke-linecap="round"/>
+<path class="main-edge branch-aplicacion" d="M 1526 866 C 1639 866, 1639 682, 1752 682" fill="none" stroke="#C15D78" stroke-width="7" stroke-opacity=".70" stroke-linecap="round"/>
+<path class="main-edge branch-supuestos" d="M 1526 866 C 1639 866, 1639 1070, 1752 1070" fill="none" stroke="#4C9A6C" stroke-width="7" stroke-opacity=".70" stroke-linecap="round"/>
+<path class="main-edge branch-conclusiones" d="M 1526 866 C 1639 866, 1639 1430, 1752 1430" fill="none" stroke="#5051A9" stroke-width="7" stroke-opacity=".70" stroke-linecap="round"/>
+<g class="center-node" filter="url(#centerShadow)"><rect x="1070" y="741" width="460" height="250" rx="42" fill="#243B59"/></g>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="58" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan x="1300" y="809.5">MUTATION</tspan><tspan x="1300" y="874.5">TESTING</tspan></text>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#DDE8F6"><tspan x="1300" y="938.0">¿Son realmente buenos nuestros tests?</tspan></text>
+<g class="branch" id="branch-cobertura" data-branch="cobertura" data-title="01 · COBERTURA">
+<g class="leaf-group" id="leaves-cobertura">
+<path d="M 568 320 C 529 320, 528 217, 491 217" stroke="#3A70BD" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Code Coverage indica que el código se ejecutó durante las pruebas, no que los tests comprueben todo correctamente." data-text="Un 100 % de cobertura no significa tests perfectos." aria-label="Un 100 % de cobertura no significa tests perfectos.">
+<rect x="26" y="171" width="452" height="92" rx="20" fill="#EDF4FF" stroke="#3A70BD" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="252" y="211.0">Un 100 % de cobertura no significa</tspan><tspan x="252" y="237.0">tests perfectos.</tspan></text>
+</g>
+<path d="M 568 320 C 529 320, 528 320, 491 320" stroke="#3A70BD" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Un test puede ejecutar una línea y aun así no verificar bien el resultado." data-text="La cobertura mide ejecución, no capacidad de detectar fallos." aria-label="La cobertura mide ejecución, no capacidad de detectar fallos.">
+<rect x="26" y="274" width="452" height="92" rx="20" fill="#EDF4FF" stroke="#3A70BD" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="252" y="314.0">La cobertura mide ejecución, no</tspan><tspan x="252" y="340.0">capacidad de detectar fallos.</tspan></text>
+</g>
+<path d="M 568 320 C 529 320, 528 423, 491 423" stroke="#3A70BD" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="La idea central del webinar es ir más allá del porcentaje de cobertura." data-text="Necesitamos comprobar la calidad de nuestros propios tests." aria-label="Necesitamos comprobar la calidad de nuestros propios tests.">
+<rect x="26" y="377" width="452" height="92" rx="20" fill="#EDF4FF" stroke="#3A70BD" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="252" y="417.0">Necesitamos comprobar la calidad de</tspan><tspan x="252" y="443.0">nuestros propios tests.</tspan></text>
+</g>
+</g>
+<g class="parent" tabindex="0" role="button" aria-expanded="true" aria-controls="leaves-cobertura" data-branch="cobertura" aria-label="Mostrar u ocultar 01 · COBERTURA">
+<rect x="568" y="276" width="280" height="88" rx="24" fill="#3A70BD" filter="url(#softShadow)"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan x="708" y="328.0">01 · COBERTURA</tspan></text>
+<circle class="collapse-dot" cx="831" cy="283" r="15" fill="#FFFFFF" stroke="#3A70BD" stroke-width="2"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#3A70BD"><tspan x="831" y="289.0">−</tspan></text>
+</g></g>
+<g class="branch" id="branch-definicion" data-branch="definicion" data-title="02 · ¿QUÉ ES?">
+<g class="leaf-group" id="leaves-definicion">
+<path d="M 568 682 C 529 682, 528 579, 491 579" stroke="#1F9587" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Mutation Testing introduce modificaciones controladas para comprobar qué tan buenas son las pruebas." data-text="Cambia pequeñas partes del código a propósito." aria-label="Cambia pequeñas partes del código a propósito.">
+<rect x="26" y="533" width="452" height="92" rx="20" fill="#E6F7F2" stroke="#1F9587" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="252" y="573.0">Cambia pequeñas partes del código a</tspan><tspan x="252" y="599.0">propósito.</tspan></text>
+</g>
+<path d="M 568 682 C 529 682, 528 682, 491 682" stroke="#1F9587" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Un mutador genera un cambio concreto, por ejemplo cambiar &gt; por &gt;=." data-text="Cada versión alterada del programa es un mutante." aria-label="Cada versión alterada del programa es un mutante.">
+<rect x="26" y="636" width="452" height="92" rx="20" fill="#E6F7F2" stroke="#1F9587" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="252" y="676.0">Cada versión alterada del programa es</tspan><tspan x="252" y="702.0">un mutante.</tspan></text>
+</g>
+<path d="M 568 682 C 529 682, 528 785, 491 785" stroke="#1F9587" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="El objetivo es descubrir qué comportamientos no están bien protegidos por los tests." data-text="Sirve para evaluar y diseñar mejores casos de prueba." aria-label="Sirve para evaluar y diseñar mejores casos de prueba.">
+<rect x="26" y="739" width="452" height="92" rx="20" fill="#E6F7F2" stroke="#1F9587" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="252" y="779.0">Sirve para evaluar y diseñar mejores</tspan><tspan x="252" y="805.0">casos de prueba.</tspan></text>
+</g>
+</g>
+<g class="parent" tabindex="0" role="button" aria-expanded="true" aria-controls="leaves-definicion" data-branch="definicion" aria-label="Mostrar u ocultar 02 · ¿QUÉ ES?">
+<rect x="568" y="638" width="280" height="88" rx="24" fill="#1F9587" filter="url(#softShadow)"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan x="708" y="690.0">02 · ¿QUÉ ES?</tspan></text>
+<circle class="collapse-dot" cx="831" cy="645" r="15" fill="#FFFFFF" stroke="#1F9587" stroke-width="2"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#1F9587"><tspan x="831" y="651.0">−</tspan></text>
+</g></g>
+<g class="branch" id="branch-proceso" data-branch="proceso" data-title="03 · PROCESO">
+<g class="leaf-group" id="leaves-proceso">
+<path d="M 568 1070 C 529 1070, 528 967, 491 967" stroke="#B17824" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Se parte de una batería de pruebas que funciona con el código original." data-text="1. Los tests originales deben pasar primero." aria-label="1. Los tests originales deben pasar primero.">
+<rect x="26" y="921" width="452" height="92" rx="20" fill="#FFF5E2" stroke="#B17824" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="252" y="961.0">1. Los tests originales deben pasar</tspan><tspan x="252" y="987.0">primero.</tspan></text>
+</g>
+<path d="M 568 1070 C 529 1070, 528 1070, 491 1070" stroke="#B17824" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Por ejemplo, una condición que usa &gt;= se cambia por &gt;." data-text="2. Se crea un mutante con un cambio pequeño." aria-label="2. Se crea un mutante con un cambio pequeño.">
+<rect x="26" y="1024" width="452" height="92" rx="20" fill="#FFF5E2" stroke="#B17824" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="252" y="1064.0">2. Se crea un mutante con un cambio</tspan><tspan x="252" y="1090.0">pequeño.</tspan></text>
+</g>
+<path d="M 568 1070 C 529 1070, 528 1173, 491 1173" stroke="#B17824" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Si un test descubre el cambio, esa mutación fue detectada." data-text="3. Se repiten los tests para ver si falla alguno." aria-label="3. Se repiten los tests para ver si falla alguno.">
+<rect x="26" y="1127" width="452" height="92" rx="20" fill="#FFF5E2" stroke="#B17824" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="252" y="1167.0">3. Se repiten los tests para ver si falla</tspan><tspan x="252" y="1193.0">alguno.</tspan></text>
+</g>
+</g>
+<g class="parent" tabindex="0" role="button" aria-expanded="true" aria-controls="leaves-proceso" data-branch="proceso" aria-label="Mostrar u ocultar 03 · PROCESO">
+<rect x="568" y="1026" width="280" height="88" rx="24" fill="#B17824" filter="url(#softShadow)"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan x="708" y="1078.0">03 · PROCESO</tspan></text>
+<circle class="collapse-dot" cx="831" cy="1033" r="15" fill="#FFFFFF" stroke="#B17824" stroke-width="2"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#B17824"><tspan x="831" y="1039.0">−</tspan></text>
+</g></g>
+<g class="branch" id="branch-resultados" data-branch="resultados" data-title="04 · RESULTADOS">
+<g class="leaf-group" id="leaves-resultados">
+<path d="M 568 1430 C 529 1430, 528 1327, 491 1327" stroke="#A461A8" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="En este caso, al menos una prueba falló cuando se alteró el código." data-text="Mutante muerto: algún test detectó el cambio." aria-label="Mutante muerto: algún test detectó el cambio.">
+<rect x="26" y="1281" width="452" height="92" rx="20" fill="#F8EDFA" stroke="#A461A8" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="252" y="1321.0">Mutante muerto: algún test detectó el</tspan><tspan x="252" y="1347.0">cambio.</tspan></text>
+</g>
+<path d="M 568 1430 C 529 1430, 528 1430, 491 1430" stroke="#A461A8" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Es una señal para revisar los casos de prueba, aunque algunos mutantes pueden ser equivalentes." data-text="Mutante vivo: los tests dejaron pasar el cambio." aria-label="Mutante vivo: los tests dejaron pasar el cambio.">
+<rect x="26" y="1384" width="452" height="92" rx="20" fill="#F8EDFA" stroke="#A461A8" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="252" y="1424.0">Mutante vivo: los tests dejaron pasar</tspan><tspan x="252" y="1450.0">el cambio.</tspan></text>
+</g>
+<path d="M 568 1430 C 529 1430, 528 1533, 491 1533" stroke="#A461A8" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Se conoce como mutation score; ayuda a medir la efectividad de los tests." data-text="La puntuación indica qué porcentaje de mutantes se detectó." aria-label="La puntuación indica qué porcentaje de mutantes se detectó.">
+<rect x="26" y="1487" width="452" height="92" rx="20" fill="#F8EDFA" stroke="#A461A8" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="252" y="1527.0">La puntuación indica qué porcentaje</tspan><tspan x="252" y="1553.0">de mutantes se detectó.</tspan></text>
+</g>
+</g>
+<g class="parent" tabindex="0" role="button" aria-expanded="true" aria-controls="leaves-resultados" data-branch="resultados" aria-label="Mostrar u ocultar 04 · RESULTADOS">
+<rect x="568" y="1386" width="280" height="88" rx="24" fill="#A461A8" filter="url(#softShadow)"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan x="708" y="1438.0">04 · RESULTADOS</tspan></text>
+<circle class="collapse-dot" cx="831" cy="1393" r="15" fill="#FFFFFF" stroke="#A461A8" stroke-width="2"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#A461A8"><tspan x="831" y="1399.0">−</tspan></text>
+</g></g>
+<g class="branch" id="branch-pitest" data-branch="pitest" data-title="05 · PITEST EN JAVA">
+<g class="leaf-group" id="leaves-pitest">
+<path d="M 2032 320 C 2070 320, 2072 217, 2108 217" stroke="#E07D52" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Es la herramienta que el ponente presenta para aplicar Mutation Testing en Java." data-text="PITest automatiza las mutaciones en proyectos Java." aria-label="PITest automatiza las mutaciones en proyectos Java.">
+<rect x="2122" y="171" width="452" height="92" rx="20" fill="#FFF0E9" stroke="#E07D52" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="2348" y="211.0">PITest automatiza las mutaciones en</tspan><tspan x="2348" y="237.0">proyectos Java.</tspan></text>
+</g>
+<path d="M 2032 320 C 2070 320, 2072 320, 2108 320" stroke="#E07D52" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="El reporte ayuda a localizar cambios que las pruebas no han detectado." data-text="Permite ejecutar tests y revisar los resultados." aria-label="Permite ejecutar tests y revisar los resultados.">
+<rect x="2122" y="274" width="452" height="92" rx="20" fill="#FFF0E9" stroke="#E07D52" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="2348" y="314.0">Permite ejecutar tests y revisar los</tspan><tspan x="2348" y="340.0">resultados.</tspan></text>
+</g>
+<path d="M 2032 320 C 2070 320, 2072 423, 2108 423" stroke="#E07D52" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Una prueba del valor exacto del límite ayuda a distinguir ambas condiciones." data-text="Ejemplo: pasar de &gt;= a &gt; puede revelar casos límite." aria-label="Ejemplo: pasar de &gt;= a &gt; puede revelar casos límite.">
+<rect x="2122" y="377" width="452" height="92" rx="20" fill="#FFF0E9" stroke="#E07D52" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="2348" y="417.0">Ejemplo: pasar de &gt;= a &gt; puede revelar</tspan><tspan x="2348" y="443.0">casos límite.</tspan></text>
+</g>
+</g>
+<g class="parent" tabindex="0" role="button" aria-expanded="true" aria-controls="leaves-pitest" data-branch="pitest" aria-label="Mostrar u ocultar 05 · PITEST EN JAVA">
+<rect x="1752" y="276" width="280" height="88" rx="24" fill="#E07D52" filter="url(#softShadow)"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan x="1892" y="328.0">05 · PITEST EN JAVA</tspan></text>
+<circle class="collapse-dot" cx="1769" cy="283" r="15" fill="#FFFFFF" stroke="#E07D52" stroke-width="2"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#E07D52"><tspan x="1769" y="289.0">−</tspan></text>
+</g></g>
+<g class="branch" id="branch-aplicacion" data-branch="aplicacion" data-title="06 · USO REAL">
+<g class="leaf-group" id="leaves-aplicacion">
+<path d="M 2032 682 C 2070 682, 2072 579, 2108 579" stroke="#C15D78" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Cada mutación requiere comprobaciones y puede ralentizar el análisis." data-text="Ejecutar tantas pruebas puede consumir tiempo." aria-label="Ejecutar tantas pruebas puede consumir tiempo.">
+<rect x="2122" y="533" width="452" height="92" rx="20" fill="#FFF0F4" stroke="#C15D78" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="2348" y="573.0">Ejecutar tantas pruebas puede</tspan><tspan x="2348" y="599.0">consumir tiempo.</tspan></text>
+</g>
+<path d="M 2032 682 C 2070 682, 2072 682, 2108 682" stroke="#C15D78" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="La conferencia anuncia ajustes al engine para reducir el tiempo de ejecución." data-text="El webinar trata cómo optimizar el motor de PITest." aria-label="El webinar trata cómo optimizar el motor de PITest.">
+<rect x="2122" y="636" width="452" height="92" rx="20" fill="#FFF0F4" stroke="#C15D78" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="2348" y="676.0">El webinar trata cómo optimizar el</tspan><tspan x="2348" y="702.0">motor de PITest.</tspan></text>
+</g>
+<path d="M 2032 682 C 2070 682, 2072 785, 2108 785" stroke="#C15D78" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="El uso en proyectos multi-module forma parte de los temas anunciados en la sesión." data-text="También aborda proyectos Java con varios módulos." aria-label="También aborda proyectos Java con varios módulos.">
+<rect x="2122" y="739" width="452" height="92" rx="20" fill="#FFF0F4" stroke="#C15D78" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="2348" y="779.0">También aborda proyectos Java con</tspan><tspan x="2348" y="805.0">varios módulos.</tspan></text>
+</g>
+</g>
+<g class="parent" tabindex="0" role="button" aria-expanded="true" aria-controls="leaves-aplicacion" data-branch="aplicacion" aria-label="Mostrar u ocultar 06 · USO REAL">
+<rect x="1752" y="638" width="280" height="88" rx="24" fill="#C15D78" filter="url(#softShadow)"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan x="1892" y="690.0">06 · USO REAL</tspan></text>
+<circle class="collapse-dot" cx="1769" cy="645" r="15" fill="#FFFFFF" stroke="#C15D78" stroke-width="2"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#C15D78"><tspan x="1769" y="651.0">−</tspan></text>
+</g></g>
+<g class="branch" id="branch-supuestos" data-branch="supuestos" data-title="07 · ¿QUÉ ASUME?">
+<g class="leaf-group" id="leaves-supuestos">
+<path d="M 2032 1070 C 2070 1070, 2072 967, 2108 967" stroke="#4C9A6C" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Se supone que el programa está cerca de ser correcto, aunque se pueden cometer fallos sencillos." data-text="Programador competente: los errores suelen ser pequeños." aria-label="Programador competente: los errores suelen ser pequeños.">
+<rect x="2122" y="921" width="452" height="92" rx="20" fill="#EAF7EE" stroke="#4C9A6C" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="2348" y="961.0">Programador competente: los errores</tspan><tspan x="2348" y="987.0">suelen ser pequeños.</tspan></text>
+</g>
+<path d="M 2032 1070 C 2070 1070, 2072 1070, 2108 1070" stroke="#4C9A6C" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Detectar pequeños cambios puede dar pistas sobre la detección de errores más complejos." data-text="Efecto de acoplamiento: fallos simples se relacionan con otros mayores." aria-label="Efecto de acoplamiento: fallos simples se relacionan con otros mayores.">
+<rect x="2122" y="1024" width="452" height="92" rx="20" fill="#EAF7EE" stroke="#4C9A6C" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="2348" y="1064.0">Efecto de acoplamiento: fallos simples</tspan><tspan x="2348" y="1090.0">se relacionan con otros mayores.</tspan></text>
+</g>
+<path d="M 2032 1070 C 2070 1070, 2072 1173, 2108 1173" stroke="#4C9A6C" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Son dos hipótesis clásicas de Mutation Testing, explicadas por el mismo autor en su artículo técnico." data-text="Por eso se simulan errores con cambios simples." aria-label="Por eso se simulan errores con cambios simples.">
+<rect x="2122" y="1127" width="452" height="92" rx="20" fill="#EAF7EE" stroke="#4C9A6C" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="2348" y="1167.0">Por eso se simulan errores con</tspan><tspan x="2348" y="1193.0">cambios simples.</tspan></text>
+</g>
+</g>
+<g class="parent" tabindex="0" role="button" aria-expanded="true" aria-controls="leaves-supuestos" data-branch="supuestos" aria-label="Mostrar u ocultar 07 · ¿QUÉ ASUME?">
+<rect x="1752" y="1026" width="280" height="88" rx="24" fill="#4C9A6C" filter="url(#softShadow)"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan x="1892" y="1078.0">07 · ¿QUÉ ASUME?</tspan></text>
+<circle class="collapse-dot" cx="1769" cy="1033" r="15" fill="#FFFFFF" stroke="#4C9A6C" stroke-width="2"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#4C9A6C"><tspan x="1769" y="1039.0">−</tspan></text>
+</g></g>
+<g class="branch" id="branch-conclusiones" data-branch="conclusiones" data-title="08 · CONCLUSIONES">
+<g class="leaf-group" id="leaves-conclusiones">
+<path d="M 2032 1430 C 2070 1430, 2072 1327, 2108 1327" stroke="#5051A9" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Aprendí que no basta con tener muchos tests ni una cobertura alta: también deben detectar errores." data-text="Mi mayor aprendizaje: cobertura no es igual a calidad." aria-label="Mi mayor aprendizaje: cobertura no es igual a calidad.">
+<rect x="2122" y="1281" width="452" height="92" rx="20" fill="#F0F0FE" stroke="#5051A9" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="2348" y="1321.0">Mi mayor aprendizaje: cobertura no es</tspan><tspan x="2348" y="1347.0">igual a calidad.</tspan></text>
+</g>
+<path d="M 2032 1430 C 2070 1430, 2072 1430, 2108 1430" stroke="#5051A9" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Me permite ver dónde faltan casos de prueba y hacer el software más confiable." data-text="Es útil porque descubre tests débiles y ayuda a mejorarlos." aria-label="Es útil porque descubre tests débiles y ayuda a mejorarlos.">
+<rect x="2122" y="1384" width="452" height="92" rx="20" fill="#F0F0FE" stroke="#5051A9" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="2348" y="1424.0">Es útil porque descubre tests débiles y</tspan><tspan x="2348" y="1450.0">ayuda a mejorarlos.</tspan></text>
+</g>
+<path d="M 2032 1430 C 2070 1430, 2072 1533, 2108 1533" stroke="#5051A9" stroke-width="3.6" opacity=".58" fill="none" stroke-linecap="round"/>
+<g class="leaf" tabindex="0" role="button" data-tip="Se basa en la hipótesis del programador competente y el efecto de acoplamiento." data-text="Asume errores pequeños y su relación con fallos complejos." aria-label="Asume errores pequeños y su relación con fallos complejos.">
+<rect x="2122" y="1487" width="452" height="92" rx="20" fill="#F0F0FE" stroke="#5051A9" stroke-opacity=".24" stroke-width="1.9"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#26364E"><tspan x="2348" y="1527.0">Asume errores pequeños y su relación</tspan><tspan x="2348" y="1553.0">con fallos complejos.</tspan></text>
+</g>
+</g>
+<g class="parent" tabindex="0" role="button" aria-expanded="true" aria-controls="leaves-conclusiones" data-branch="conclusiones" aria-label="Mostrar u ocultar 08 · CONCLUSIONES">
+<rect x="1752" y="1386" width="280" height="88" rx="24" fill="#5051A9" filter="url(#softShadow)"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan x="1892" y="1438.0">08 · CONCLUSIONES</tspan></text>
+<circle class="collapse-dot" cx="1769" cy="1393" r="15" fill="#FFFFFF" stroke="#5051A9" stroke-width="2"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#5051A9"><tspan x="1769" y="1399.0">−</tspan></text>
+</g></g>
+</g>
+<line x1="48" x2="2552" y1="1636" y2="1636" stroke="#D9E0E9" stroke-width="2"/>
+<text class="" font-family="Lato,DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#7B8797"><tspan x="1300" y="1672.0">Fuente: webinar oficial (2023) · Supuestos: artículo del ponente (2025) · Síntesis, no transcripción literal</tspan></text>
+</svg></div>
+<div id="detail" aria-live="polite"><div>💡</div><div><strong>Un mapa para estudiar</strong><p>Selecciona una idea para ver una explicación corta. Puedes arrastrar el mapa, hacer zoom y buscar palabras.</p></div></div>
+<p class="small">Este material usa conceptos fundamentales de mutation testing. El video indicado en la actividad no pudo consultarse directamente para verificar una transcripción literal.</p></main>
+<section class="sources" style="padding:14px 18px;background:#fff;border:1px solid #e2e7ef;border-radius:12px;margin-top:12px;font-size:13px;line-height:1.5;color:#55657a"><strong>Fuentes del resumen</strong><p>Webinar oficial: <a href="https://www.youtube.com/watch?v=sBDod7Ip19g" target="_blank" rel="noopener noreferrer">Mejorar la calidad de los tests con Mutation Testing (Paradigma Digital, 2023)</a> · <a href="https://www.paradigmadigital.com/eventos/mutation-testing/" target="_blank" rel="noopener noreferrer">Descripción del evento</a>. Para las hipótesis teóricas: <a href="https://www.paradigmadigital.com/dev/mejora-calidad-tests-mutation-testing/" target="_blank" rel="noopener noreferrer">Artículo de Ismail Ahmedov (2025)</a>. No se ha obtenido la transcripción completa del video; es una síntesis documentada, no una transcripción literal.</p></section><footer>Material de estudio · Link proporcionado: <a href="https://www.youtube.com/watch?v=sBDod7Ip19g" target="_blank" rel="noopener">Ver conferencia en YouTube</a></footer>
+<script>
+(()=>{
+const svg=document.querySelector('#mindmap'),viewport=document.querySelector('#viewport'),status=document.querySelector('#status'),search=document.querySelector('#search'),detail=document.querySelector('#detail');
+const branches=[...document.querySelectorAll('.branch')]; let zoom=1,dx=0,dy=0,drag=false,last=null,wasDragged=false;
+function transform(){viewport.setAttribute('transform',`translate(${dx} ${dy}) scale(${zoom})`)}
+function setDetail(title,text){detail.innerHTML='';const icon=document.createElement('div');icon.textContent='💡';const col=document.createElement('div');const strong=document.createElement('strong');strong.textContent=title;const p=document.createElement('p');p.textContent=text;col.append(strong,p);detail.append(icon,col)}
+function updateStatus(){let opened=branches.filter(b=>!b.classList.contains('collapsed')).length;status.textContent=`${opened} de ${branches.length} ramas abiertas`}
+function toggle(b){b.classList.toggle('collapsed');b.querySelector('.parent').setAttribute('aria-expanded',String(!b.classList.contains('collapsed')));updateStatus()}
+branches.forEach(b=>{const p=b.querySelector('.parent');p.addEventListener('click',()=>toggle(b));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(b)}});
+b.querySelectorAll('.leaf').forEach(el=>{const show=()=>{if(!wasDragged)setDetail(el.dataset.text,el.dataset.tip)};el.addEventListener('click',show);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})})});
+document.querySelector('#expand').addEventListener('click',()=>{branches.forEach(b=>{b.classList.remove('collapsed');b.querySelector('.parent').setAttribute('aria-expanded','true')});updateStatus()});
+document.querySelector('#collapse').addEventListener('click',()=>{branches.forEach(b=>{b.classList.add('collapsed');b.querySelector('.parent').setAttribute('aria-expanded','false')});updateStatus()});
+function doZoom(amount){zoom=Math.min(2.7,Math.max(.6,zoom*amount));transform()}
+document.querySelector('#zoomin').addEventListener('click',()=>doZoom(1.18));document.querySelector('#zoomout').addEventListener('click',()=>doZoom(1/1.18));document.querySelector('#reset').addEventListener('click',()=>{zoom=1;dx=0;dy=0;transform()});
+svg.addEventListener('wheel',e=>{e.preventDefault();doZoom(e.deltaY<0?1.09:1/1.09)},{passive:false});
+svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=true;wasDragged=false;last=[e.clientX,e.clientY];svg.setPointerCapture(e.pointerId);svg.classList.add('dragging')});
+svg.addEventListener('pointermove',e=>{if(!drag||!last)return;const box=svg.getBoundingClientRect();let sx=2600/box.width;let sy=1700/box.height;let dxx=(e.clientX-last[0])*sx, dyy=(e.clientY-last[1])*sy;if(Math.abs(dxx)+Math.abs(dyy)>1)wasDragged=true;dx+=dxx;dy+=dyy;last=[e.clientX,e.clientY];transform()});
+const stop=e=>{drag=false;last=null;svg.classList.remove('dragging')};svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
+search.addEventListener('input',()=>{let q=search.value.trim().toLocaleLowerCase();let matches=0;branches.forEach(b=>{b.classList.remove('dimmed');let found=b.dataset.title.toLocaleLowerCase().includes(q);b.querySelectorAll('.leaf').forEach(el=>{let good=!q||el.dataset.text.toLocaleLowerCase().includes(q)||el.dataset.tip.toLocaleLowerCase().includes(q);el.classList.toggle('match',!!q&&good);if(good)found=true});if(q&&!found)b.classList.add('dimmed');else if(q){matches++;b.classList.remove('collapsed');b.querySelector('.parent').setAttribute('aria-expanded','true')}});status.textContent=q?`${matches} ramas con coincidencias`:`${branches.filter(b=>!b.classList.contains('collapsed')).length} de 8 ramas abiertas`});
+transform();updateStatus();
+})();
+</script></body></html>

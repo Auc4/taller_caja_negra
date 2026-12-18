@@ -1,0 +1,21 @@
+R04 | Simulación FIFO; p95 de solicitudes atendidas, error=expiración de cola
+entrada=100/s capacidad=100/s: 6000 solicitudes; 0 expiradas (0.00%); p95=0.01s; criterio=PASS
+entrada=500/s capacidad=100/s: 30000 solicitudes; 23801 expiradas (79.34%); p95=2.00s; criterio=FAIL
+entrada=1000/s capacidad=100/s: 60000 solicitudes; 53801 expiradas (89.67%); p95=2.00s; criterio=FAIL
+entrada=1000/s capacidad=1200/s: 60000 solicitudes; 0 expiradas (0.00%); p95=0.01s; criterio=PASS
+
+R02 | Pasarela simulada, monto original $100
+aprobado: esperado=(1, 100); base=1 cobro(s)/$100.00 PASS; protegido=1 cobro(s)/$100.00 PASS
+rechazado: esperado=(0, 0); base=0 cobro(s)/$0.00 PASS; protegido=0 cobro(s)/$0.00 PASS
+cuotas_invalidas: esperado=(0, 0); base=1 cobro(s)/$100.00 FAIL; protegido=0 cobro(s)/$0.00 PASS
+monto_alterado: esperado=(0, 0); base=1 cobro(s)/$90.00 FAIL; protegido=0 cobro(s)/$0.00 PASS
+reintento_timeout: esperado=(1, 100); base=2 cobro(s)/$200.00 FAIL; protegido=1 cobro(s)/$100.00 PASS
+doble_envio: esperado=(1, 100); base=2 cobro(s)/$200.00 FAIL; protegido=1 cobro(s)/$100.00 PASS
+
+R03 | Consentimiento simulado
+activo: esperado=True; base=True PASS; protegido=True PASS
+baja_previa: esperado=False; base=False PASS; protegido=False PASS
+baja_antes_envio: esperado=False; base=True FAIL; protegido=False PASS
+reimportado: esperado=False; base=True FAIL; protegido=False PASS
+CRM_no_disponible: esperado=False; base=True FAIL; protegido=False PASS
+sin_consentimiento: esperado=False; base=False PASS; protegido=False PASS

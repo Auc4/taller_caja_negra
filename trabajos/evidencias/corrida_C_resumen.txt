@@ -1,0 +1,50 @@
+Extracto del registro original desde THRESHOLDS; no se han generado nuevas mediciones.
+
+THRESHOLDS 
+
+    checks
+    Ô£ù 'rate>0.99' rate=87.73%
+
+    http_req_duration
+    Ô£ù 'p(95)<500' p(95)=1.59s
+
+    http_req_failed
+    Ô£ù 'rate<0.01' rate=12.13%
+
+
+  Ôûê TOTAL RESULTS 
+
+    checks_total.......: 26373  174.810627/s
+    checks_succeeded...: 87.73% 23139 out of 26373
+    checks_failed......: 12.26% 3234 out of 26373
+
+    Ô£ù catalogo 200
+      Ôå│  88% ÔÇö Ô£ô 7759 / Ô£ù 1032
+    Ô£ù checkout 200
+      Ôå│  87% ÔÇö Ô£ô 7690 / Ô£ù 1101
+    Ô£ù total nunca negativo
+      Ôå│  87% ÔÇö Ô£ô 7690 / Ô£ù 1101
+
+    HTTP
+    http_req_duration..............: avg=345.9ms  min=0s      med=24.17ms max=3.05s p(90)=1.38s p(95)=1.59s
+      { expected_response:true }...: avg=387.41ms min=11.52ms med=56.63ms max=3.05s p(90)=1.46s p(95)=1.6s 
+    http_req_failed................: 12.13% 2133 out of 17582
+    http_reqs......................: 17582  116.540418/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.71s    min=1s      med=1.55s   max=4.08s p(90)=2.61s p(95)=2.72s
+    iterations.....................: 8791   58.270209/s
+    vus............................: 4      min=1             max=200
+    vus_max........................: 200    min=200           max=200
+
+    NETWORK
+    data_received..................: 17 MB  115 kB/s
+    data_sent......................: 2.0 MB 14 kB/s
+
+
+
+
+running (2m30.9s), 000/200 VUs, 8791 complete and 0 interrupted iterations
+estres Ô£ô [ 100% ] 000/200 VUs  2m30s
+time="2026-12-14T22:14:40-05:00" level=error msg="thresholds on metrics 'checks, http_req_duration, http_req_failed' 
+have been crossed"
