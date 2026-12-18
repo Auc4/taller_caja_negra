@@ -18,10 +18,10 @@ Aprendimos a diseñar pruebas con criterios técnicos, identificar defectos, ana
 | 6 | Laboratorio de regresión móvil | Appium, matriz de compatibilidad | [Laboratorio de regresión](https://github.com/Auc4/taller_caja_negra/tree/main/lab-regresion) |
 | 7 | Auditoría de ReservaLab | WCAG, OWASP, SRE | [Informe y evidencias](https://github.com/Auc4/taller_caja_negra/tree/main/clase16) |
 | 8 | Plan de pruebas y matriz de riesgos | IEEE 829 / ISO 29119, RBT | [Plan y matriz recuperados](trabajos/plan_riesgos.md) |
-| 9 | R1 · Testing exploratorio | Charters, SBTM | [Informe recuperado](trabajos/r1.md) |
-| 10 | Flujo de datos | Pares def-uso, todos-los-usos | [Resumen recuperado](trabajos/flujo_datos.md) |
-| 11 | R2 · Ejecución simbólica | Condición de camino, factibilidad | [Resumen recuperado](trabajos/r2.md) |
-| 12 | R3 · Rendimiento con k6 | Carga, estrés, ley de Little | [Informe recuperado](trabajos/r3.md) |
+| 9 | R1 · Testing exploratorio | Charters, SBTM | [Informe completo](trabajos/r1.md) |
+| 10 | Flujo de datos | Pares def-uso, todos-los-usos | [Informe completo](trabajos/flujo_datos.md) |
+| 11 | R2 · Ejecución simbólica | Condición de camino, factibilidad | [Informe completo](trabajos/r2.md) |
+| 12 | R3 · Rendimiento con k6 | Carga, estrés, ley de Little | [Informe completo](trabajos/r3.md) |
 
 ## Evidencia técnica
 
@@ -35,6 +35,6 @@ Ver [LECCIONES_APRENDIDAS.md](LECCIONES_APRENDIDAS.md).
 
 ## Nota de conservación
 
-Este portafolio reúne enlaces y evidencias existentes del semestre. Las cuatro guías interactivas se recuperaron a partir de registros de resultados y evidencias disponibles; no se conserva su exportación original íntegra. Los archivos correspondientes indican su procedencia y limitaciones. El trabajo de mutación recuperado es material de estudio, no una corrida de mutantes con puntuación medida. No se inventaron ejecuciones, valores de cobertura ni testimonios.
+Este portafolio reúne enlaces y evidencias existentes del semestre. Los cuatro informes de las guías interactivas (R1, flujo de datos, R2 y R3) se incorporaron completos a partir de los textos anteriores proporcionados por Bryan, con formato Markdown y enlaces a las evidencias conservadas. Se respetaron los datos, resultados y limitaciones de cada informe. El trabajo de mutación recuperado es material de estudio, no una corrida de mutantes con puntuación medida. No se inventaron ejecuciones, valores de cobertura ni testimonios.
 
 Se conserva el [README anterior](README_TALLER.md) y el historial de los trabajos en el repositorio compartido.
